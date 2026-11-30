@@ -1,5 +1,7 @@
 # SeedreamMCP
 
+[![SeedreamMCP remote MCP on Glama](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-seedream-pro/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-seedream-pro)
+
 <!-- mcp-name: io.github.AceDataCloud/mcp-seedream-pro -->
 
 [![PyPI version](https://img.shields.io/pypi/v/mcp-seedream-pro.svg)](https://pypi.org/project/mcp-seedream-pro/)
