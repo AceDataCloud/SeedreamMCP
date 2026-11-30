@@ -59,6 +59,12 @@ To check authenticated access without creating media, query a task already owned
 
 For missing tools, reconnect and refresh the tool list. For 401/403, check the existing application's key, service permissions, Allowed APIs, expiration and usage limit before replacing credentials. Keep a task/trace ID for other failures, never your key; do not automatically retry a paid operation.
 
+## Kiro
+
+[![Add Seedream to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=acedatacloud-seedream&config=%7B%22url%22%3A%22https%3A%2F%2Fseedream.mcp.acedata.cloud%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7BACEDATACLOUD_API_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+See the [Kiro setup guide](https://github.com/AceDataCloud/SeedreamMCP/blob/main/readme/KIRO.md) for credentials, the first model lookup, and the pinned local package.
+
 ## Connect: hosted OAuth, API token, or local stdio
 
 The hosted endpoint is `https://seedream.mcp.acedata.cloud/mcp`. Choose one route for the MCP client:
