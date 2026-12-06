@@ -243,6 +243,14 @@ For **401**, check which auth route the client used and whether the token or OAu
 | `doubao-seedream-4-5-251128` | v4.5 | Text-to-Image | Previous flagship, great quality | See live pricing |
 | `doubao-seedream-4-0-250828` | v4.0 | Text-to-Image | Best value, most tasks | See live pricing |
 
+### Billing and output estimates
+
+Seedream **5.0 Pro** ordinary output costs **0.51 / 1.02 Credits** per successful image by pixel tier; decomposed layers cost half the corresponding tier, including the base image. The first Pro reference image is free; each additional reference costs **0.03 Credits**, charged once per request rather than per output. One successful low-tier ordinary output with 1, 2 or 7 references costs 0.51, 0.54 or 0.69 Credits respectively.
+
+For Lite, 4.5 and 4.0 image sets, set `sequential_image_generation_options.max_images` to bound the submission estimate. Input references and outputs together cannot exceed 15 images. Pro decomposition is estimated for up to 17 images including the base. Final usage and billing follow actual successful output counts and pixel tiers, not the submission estimate. These rules do not add sequential generation to Pro.
+
+Review [current Seedream pricing](https://platform.acedata.cloud/services/seedream?tab=pricing&utm_source=github&utm_medium=referral&utm_campaign=evergreen) and the [image API guide](https://platform.acedata.cloud/documents/seedream-images?lang=en&utm_source=github&utm_medium=referral&utm_campaign=evergreen). Retain the original task ID and call `seedream_get_task` until terminal success or failure before reporting a result.
+
 ## Usage Examples
 
 ### Generate Image from Prompt

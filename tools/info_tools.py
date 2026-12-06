@@ -85,6 +85,13 @@ async def seedream_list_models() -> str:
 | Transparent Background | ✅ | ❌ | ❌ | ❌ |
 | Resolution | 1K/1.5K/2K | 2K/3K/4K | 2K/4K | 1K/2K/4K |
 
+## Billing and estimates
+
+- 5.0 Pro ordinary output costs 0.51 / 1.02 Credits per successful image by pixel tier; layers cost half the corresponding tier, including the base image.
+- The first 5.0 Pro reference image is free; each additional reference costs 0.03 Credits once per request, not per output.
+- Lite, 4.5 and 4.0 image sets are estimated from the requested maximum output count; input references plus outputs cannot exceed 15. Set sequential_image_generation_options.max_images to bound the estimate.
+- Pro decomposition is estimated for up to 17 images including the base. Final usage and billing use actual successful outputs and pixel tiers, not the submission estimate.
+
 See the live pricing page for current Credits: https://platform.acedata.cloud/services/seedream?tab=pricing
 """
 

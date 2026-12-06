@@ -69,7 +69,9 @@ async def seedream_generate_image(
         Field(
             description="Tunable options for grouped image generation. Only honored when "
             "`sequential_image_generation=auto`. Supports `max_images` (int, range [1, 15]). "
-            "Supported by Seedream 5.0 Lite, 4.5, and 4.0; not Pro."
+            "Supported by Seedream 5.0 Lite, 4.5, and 4.0; not Pro. "
+            "Input references plus outputs cannot exceed 15. Submission estimates use max_images; "
+            "final billing uses actual successful outputs."
         ),
     ] = None,
     response_format: Annotated[
@@ -194,7 +196,9 @@ async def seedream_edit_image(
         Field(
             description="List of image URLs or base64-encoded images to edit. "
             "Supports HTTP/HTTPS URLs (publicly accessible) or base64 format "
-            "(data:image/png;base64,...). Each image must be under 10MB."
+            "(data:image/png;base64,...). Each image must be under 10MB. "
+            "5.0 Pro's first reference is free; each additional reference costs 0.03 Credits "
+            "once per request."
         ),
     ],
     model: Annotated[
@@ -227,7 +231,11 @@ async def seedream_edit_image(
     ] = None,
     sequential_image_generation_options: Annotated[
         dict | None,
-        Field(description="Tunable options for grouped image generation."),
+        Field(
+            description="Grouped output max_images (1–15) for Lite/4.5/4.0. References plus "
+            "outputs cannot exceed 15. Submission estimates use the output limit; final billing "
+            "uses actual successful outputs."
+        ),
     ] = None,
     tools: Annotated[
         list[WebSearchToolType] | None,

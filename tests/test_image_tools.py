@@ -17,6 +17,18 @@ def test_image_tool_size_schemas_describe_model_specific_sizes() -> None:
         assert "adaptive" not in description.lower()
 
 
+def test_image_tool_schemas_explain_reference_cost_and_output_estimates() -> None:
+    edit = mcp._tool_manager._tools["seedream_edit_image"].parameters["properties"]
+    assert "0.03 Credits" in edit["image"]["description"]
+    assert "once per request" in edit["image"]["description"]
+    for name in ("seedream_generate_image", "seedream_edit_image"):
+        options = mcp._tool_manager._tools[name].parameters["properties"][
+            "sequential_image_generation_options"
+        ]
+        assert "cannot exceed 15" in options["description"]
+        assert "actual successful outputs" in options["description"]
+
+
 def test_decomposition_tool_exposes_pro_contract() -> None:
     tool = mcp._tool_manager._tools["seedream_decompose_image"]
     properties = tool.parameters["properties"]
