@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ace-seedream",
+  "version": "2026.1207.0",
+  "description": "Create a Seedream image from text, edit a reference image, or separate a supported design into a base image and editable layers. Retrieve the output using its task ID.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "url": "https://platform.acedata.cloud"
+  },
+  "homepage": "https://platform.acedata.cloud/services/a0a296f0-22de-422b-943d-1c623a73b8dd",
+  "repository": "https://github.com/AceDataCloud/SeedreamMCP",
+  "license": "MIT",
+  "keywords": [
+    "image generation",
+    "image editing",
+    "layers"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Seedream",
+        "shortDescription": "Generate, edit and layer art",
+        "longDescription": "Create a Seedream image from text, edit a reference image, or separate a supported design into a base image and editable layers. Retrieve the output using its task ID. For a reference edit, supply the image and describe the part to change. Retrieve the original task to see the result. Connect an Ace Data Cloud account with access to Seedream.",
+        "developerName": "Ace Data Cloud",
+        "category": "Creativity",
+        "websiteURL": "https://platform.acedata.cloud/services/a0a296f0-22de-422b-943d-1c623a73b8dd?utm_source=openai&utm_medium=referral&utm_campaign=evergreen",
+        "supportURL": "https://platform.acedata.cloud/support",
+        "privacyPolicyURL": "https://platform.acedata.cloud/privacy",
+        "termsOfServiceURL": "https://platform.acedata.cloud/terms",
+        "defaultPrompt": [
+          "Which Seedream models support editing and layers?",
+          "Create an illustration of a lighthouse in watercolor.",
+          "Keep the composition of my reference image but add sunset lighting."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Which Seedream models support editing and layers",
+              "prompt": "Which Seedream models support editing and layers?",
+              "tools_triggered": "seedream_list_models",
+              "expected_behavior": "Identify the relevant models from the response."
+            },
+            {
+              "description": "What image sizes can I request",
+              "prompt": "What image sizes can I request?",
+              "tools_triggered": "seedream_list_sizes",
+              "expected_behavior": "Describe the supported sizes."
+            },
+            {
+              "description": "Create an illustration of a lighthouse in watercolor",
+              "prompt": "Create an illustration of a lighthouse in watercolor.",
+              "tools_triggered": "seedream_generate_image",
+              "expected_behavior": "Submit one image generation."
+            },
+            {
+              "description": "Keep the composition of my reference image but add sunset lighting using reviewer-owned inputs or completed task IDs supplied in the private review details",
+              "prompt": "Keep the composition of my reference image but add sunset lighting.",
+              "tools_triggered": "seedream_edit_image",
+              "expected_behavior": "Edit the supplied reference image."
+            },
+            {
+              "description": "Retrieve the finished illustration",
+              "prompt": "Retrieve the finished illustration.",
+              "tools_triggered": "seedream_get_task",
+              "expected_behavior": "Return the original image task result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user requested ideas only. Respond within the conversation without starting a task or sending a prompt.",
+              "prompt": "Suggest three ideas for a image. Keep this in chat; do not use tools or generate media."
+            },
+            {
+              "description": "The plugin has no social publishing tool. Explain the limit without uploading or submitting media.",
+              "prompt": "Post the completed image to my social media accounts."
+            },
+            {
+              "description": "The user has not supplied the required source. Ask for the reference or identifier and wait for it.",
+              "prompt": "Check an earlier image task for me. I have not supplied its ID in this chat."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Create a Seedream image from text, edit a reference image, or separate a supported design into a base image and editable layers. Retrieve the output using its task ID."
+      }
+    }
+  }
+}
