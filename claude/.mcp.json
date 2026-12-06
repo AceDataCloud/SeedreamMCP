@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "seedream": {
+      "type": "http",
+      "url": "https://seedream.mcp.acedata.cloud/mcp"
+    }
+  }
+}

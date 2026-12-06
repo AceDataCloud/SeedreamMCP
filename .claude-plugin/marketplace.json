@@ -1,0 +1,16 @@
+{
+  "name": "acedatacloud-seedream",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "metadata": {
+    "description": "Seedream for Claude through Ace Data Cloud."
+  },
+  "plugins": [
+    {
+      "name": "ace-seedream",
+      "source": "./claude",
+      "description": "Generate an image with Seedream or describe a change to an existing reference image."
+    }
+  ]
+}
