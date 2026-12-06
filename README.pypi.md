@@ -427,7 +427,7 @@ This server wraps the [AceDataCloud Seedream API](https://platform.acedata.cloud
 
 ## License
 
-[MIT License](LICENSE) - see the [LICENSE](LICENSE) file for details.
+[MIT License](https://github.com/AceDataCloud/MCPs/blob/main/seedream/LICENSE) - see the [LICENSE](https://github.com/AceDataCloud/MCPs/blob/main/seedream/LICENSE) file for details.
 
 ## Links
 
