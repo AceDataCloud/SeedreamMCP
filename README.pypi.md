@@ -246,6 +246,8 @@ For **401**, check which auth route the client used and whether the token or OAu
 
 ### Billing and output estimates
 
+Seedream **5.5** costs **0.226 Credits** per successful output at or below **2,610,000 pixels**, or **0.400 Credits** above that threshold within supported sizes. Each input reference costs **0.087 Credits**, charged once per request rather than per output. Seedream **5.0 Flash** costs **0.209 Credits** per successful output; input references are free. For both models, layer decomposition is billed for actual successful outputs, including the base image.
+
 Seedream **5.0 Pro** ordinary output costs **0.51 / 1.02 Credits** per successful image by pixel tier; decomposed layers cost half the corresponding tier, including the base image. The first Pro reference image is free; each additional reference costs **0.03 Credits**, charged once per request rather than per output. One successful low-tier ordinary output with 1, 2 or 7 references costs 0.51, 0.54 or 0.69 Credits respectively.
 
 For Lite, 4.5 and 4.0 image sets, set `sequential_image_generation_options.max_images` to bound the submission estimate. Input references and outputs together cannot exceed 15 images. Pro decomposition is estimated for up to 17 images including the base. Final usage and billing follow actual successful output counts and pixel tiers, not the submission estimate. These rules do not add sequential generation to Pro.

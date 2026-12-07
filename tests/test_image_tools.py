@@ -21,12 +21,36 @@ def test_image_tool_schemas_explain_reference_cost_and_output_estimates() -> Non
     edit = mcp._tool_manager._tools["seedream_edit_image"].parameters["properties"]
     assert "0.03 Credits" in edit["image"]["description"]
     assert "once per request" in edit["image"]["description"]
+    assert "5.5 charges 0.087 Credits per input reference" in edit["image"]["description"]
+    assert "not per output" in edit["image"]["description"]
+    assert "5.0 Flash input references are free" in edit["image"]["description"]
     for name in ("seedream_generate_image", "seedream_edit_image"):
         options = mcp._tool_manager._tools[name].parameters["properties"][
             "sequential_image_generation_options"
         ]
         assert "cannot exceed 15" in options["description"]
         assert "actual successful outputs" in options["description"]
+
+
+async def test_model_reference_describes_current_billing() -> None:
+    from tools.info_tools import seedream_list_models
+
+    result = await seedream_list_models()
+    billing = result.split("## Billing and estimates\n", 1)[1]
+
+    assert "5.5 costs 0.226 Credits per successful output at or below 2,610,000 pixels" in billing
+    assert "0.400 Credits above that threshold within supported sizes" in billing
+    assert "Each input reference costs 0.087 Credits once per request, not per output" in billing
+    assert (
+        "5.0 Flash costs 0.209 Credits per successful output; input references are free" in billing
+    )
+    assert "5.5 and 5.0 Flash decomposition is billed for actual successful outputs" in billing
+    assert "including the base image" in billing
+    assert "5.0 Pro ordinary output costs 0.51 / 1.02 Credits" in billing
+    assert "each additional reference costs 0.03 Credits once per request" in billing
+    assert "https://platform.acedata.cloud/services/seedream?tab=pricing" in billing
+    for retired_price in ("0.34 Credits", "0.59 Credits", "0.13 Credits", "0.31 Credits"):
+        assert retired_price not in billing
 
 
 def test_decomposition_tool_exposes_pro_contract() -> None:

@@ -197,6 +197,8 @@ async def seedream_edit_image(
             description="List of image URLs or base64-encoded images to edit. "
             "Supports HTTP/HTTPS URLs (publicly accessible) or base64 format "
             "(data:image/png;base64,...). Each image must be under 10MB. "
+            "5.5 charges 0.087 Credits per input reference once per request, not per output. "
+            "5.0 Flash input references are free. "
             "5.0 Pro's first reference is free; each additional reference costs 0.03 Credits "
             "once per request."
         ),
