@@ -1,7 +1,7 @@
 {
-  "name": "seedream-by-ace-data-cloud",
-  "version": "2026.12.8.3",
-  "description": "Generate or edit a Seedream image and look up its original task. Independent integration by Ace Data Cloud.",
+  "name": "seedream",
+  "version": "2026.12.8.4",
+  "description": "Generate or edit Seedream images and look up the original task.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "seedream": {

@@ -20,6 +20,8 @@ Install the extension with `gemini extensions install https://github.com/AceData
 
 Inside Gemini CLI, run `/seedream-check` for a read-only reference check. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
 
+To upgrade an existing installation, run `gemini extensions list`, find the installed name for this repository, then run `gemini extensions update <installed-name>` and start a new session.
+
 ## Features
 
 - **Text-to-Image Generation** — Create high-quality images from text prompts (Chinese & English)
