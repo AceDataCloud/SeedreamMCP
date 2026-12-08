@@ -1,0 +1,11 @@
+{
+  "id": "example-task",
+  "response": {
+    "data": [
+      {
+        "image_url": "https://example.org/fixture",
+        "status": "succeeded"
+      }
+    ]
+  }
+}

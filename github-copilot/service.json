@@ -1,0 +1,12 @@
+{
+  "id": "seedream",
+  "package": "mcp-seedream-pro",
+  "version": "2026.12.7.0",
+  "tools": [
+    "seedream_list_sizes",
+    "seedream_list_models",
+    "seedream_generate_image",
+    "seedream_edit_image",
+    "seedream_get_task"
+  ]
+}
