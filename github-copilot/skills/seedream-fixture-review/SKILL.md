@@ -15,6 +15,16 @@ For a saved receipt, run the [fixture checker](scripts/validate_media_fixture.py
 python3 scripts/validate_media_fixture.py seedream example-task examples/finished.json
 ```
 
+## Local regression check
+
+Install Python 3 and Pillow. The [image batch check](scripts/check_image_batch.py) verifies the number of distinct paths, decodes each file and compares its single-frame pixel dimensions with the given contract. Use the dimensions expected by the consuming renderer. The [sample asset](examples/tile.png) runs offline without a service account. From this skill directory:
+
+```sh
+python3 scripts/check_image_batch.py examples/tile.png --count 1 --width 64 --height 48
+```
+
+The included tile is a synthetic 64×48 PNG. Change the required width to 65 to reproduce a failing layout fixture. Use the checker on downloaded assets before committing generated visuals.
+
 ## Available tools
 
 - `seedream_list_sizes`

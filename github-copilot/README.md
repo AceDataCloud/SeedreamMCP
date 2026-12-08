@@ -17,6 +17,10 @@ Install Python 3.10+ and [uv](https://docs.astral.sh/uv/). Set your application 
 
 Check model sizes before generating or editing. For a visual fixture, compare the completed image count and dimensions with the test expectation. Prefer checking an existing task or saved response when reviewing a fixture. [Skill and tools](skills/seedream-fixture-review/SKILL.md)
 
+## Test a local fixture
+
+The included tile is a synthetic 64×48 PNG. Change the required width to 65 to reproduce a failing layout fixture. Use the checker on downloaded assets before committing generated visuals. The [runnable check and requirements](skills/seedream-fixture-review/SKILL.md#local-regression-check) work without an API key.
+
 ## Existing installations
 
 Run `copilot plugin uninstall seedream-by-ace-data-cloud@ace-data-cloud` before installing this version. The service-specific environment key remains the same. Check `copilot mcp list` for one `ace-seedream` connection.

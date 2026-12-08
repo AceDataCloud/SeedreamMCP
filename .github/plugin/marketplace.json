@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "seedream",
-      "version": "2026.1208.0",
-      "description": "Generate or edit Seedream images and check existing image outputs for visual regression fixtures.",
+      "version": "2026.1208.1",
+      "description": "Validate local image fixture batches for count, file integrity and dimensions. Retrieve, generate or edit images with Seedream when requested.",
       "author": {
         "name": "Ace Data Cloud",
         "url": "https://github.com/AceDataCloud",
