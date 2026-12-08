@@ -90,8 +90,8 @@ async def seedream_list_models() -> str:
 - 5.5 costs 0.226 Credits per successful output at or below 2,610,000 pixels, or 0.400 Credits above that threshold within supported sizes. Each input reference costs 0.087 Credits once per request, not per output.
 - 5.0 Flash costs 0.209 Credits per successful output; input references are free.
 - 5.5 and 5.0 Flash decomposition is billed for actual successful outputs, including the base image.
-- 5.0 Pro ordinary output costs 0.51 / 1.02 Credits per successful image by pixel tier; layers cost half the corresponding tier, including the base image.
-- The first 5.0 Pro reference image is free; each additional reference costs 0.03 Credits once per request, not per output.
+- 5.0 Pro ordinary output costs 0.53 Credits per successful image at or below 2,610,000 pixels, or 1.06 Credits above that threshold within supported sizes; layers cost 0.265 / 0.53 Credits at the corresponding pixel tier, including the base image.
+- The first 5.0 Pro reference image is free; each additional reference costs 0.035 Credits once per request, not per output.
 - Lite, 4.5 and 4.0 image sets are estimated from the requested maximum output count; input references plus outputs cannot exceed 15. Set sequential_image_generation_options.max_images to bound the estimate.
 - Pro decomposition is estimated for up to 17 images including the base. Final usage and billing use actual successful outputs and pixel tiers, not the submission estimate.
 

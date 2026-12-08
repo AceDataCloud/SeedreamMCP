@@ -19,7 +19,7 @@ def test_image_tool_size_schemas_describe_model_specific_sizes() -> None:
 
 def test_image_tool_schemas_explain_reference_cost_and_output_estimates() -> None:
     edit = mcp._tool_manager._tools["seedream_edit_image"].parameters["properties"]
-    assert "0.03 Credits" in edit["image"]["description"]
+    assert "0.035 Credits" in edit["image"]["description"]
     assert "once per request" in edit["image"]["description"]
     assert "5.5 charges 0.087 Credits per input reference" in edit["image"]["description"]
     assert "not per output" in edit["image"]["description"]
@@ -46,10 +46,19 @@ async def test_model_reference_describes_current_billing() -> None:
     )
     assert "5.5 and 5.0 Flash decomposition is billed for actual successful outputs" in billing
     assert "including the base image" in billing
-    assert "5.0 Pro ordinary output costs 0.51 / 1.02 Credits" in billing
-    assert "each additional reference costs 0.03 Credits once per request" in billing
+    assert "5.0 Pro ordinary output costs 0.53 Credits" in billing
+    assert "1.06 Credits above that threshold within supported sizes" in billing
+    assert "layers cost 0.265 / 0.53 Credits at the corresponding pixel tier" in billing
+    assert "each additional reference costs 0.035 Credits once per request" in billing
     assert "https://platform.acedata.cloud/services/seedream?tab=pricing" in billing
-    for retired_price in ("0.34 Credits", "0.59 Credits", "0.13 Credits", "0.31 Credits"):
+    for retired_price in (
+        "0.34 Credits",
+        "0.59 Credits",
+        "0.13 Credits",
+        "0.31 Credits",
+        "0.51 / 1.02 Credits",
+        "0.03 Credits",
+    ):
         assert retired_price not in billing
 
 
