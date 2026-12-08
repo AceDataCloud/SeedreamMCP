@@ -1,0 +1,30 @@
+{
+  "name": "seedream-by-ace-data-cloud",
+  "version": "2026.12.8",
+  "description": "Generate or edit a Seedream image and look up its original task. Independent integration by Ace Data Cloud.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "seedream": {
+      "httpUrl": "https://seedream.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ACEDATACLOUD_SEEDREAM_TOKEN}"
+      },
+      "includeTools": [
+        "seedream_list_models",
+        "seedream_list_sizes",
+        "seedream_generate_image",
+        "seedream_edit_image",
+        "seedream_get_task",
+        "seedream_get_tasks_batch"
+      ]
+    }
+  },
+  "settings": [
+    {
+      "name": "Ace Data Cloud Seedream API Token",
+      "description": "Paste a raw API Key with access to Seedream, without Bearer. Open https://platform.acedata.cloud/console/applications?utm_source=gemini-cli&utm_medium=referral&utm_campaign=evergreen&utm_content=seedream-gemini to create or copy a Key and review its permissions.",
+      "envVar": "ACEDATACLOUD_SEEDREAM_TOKEN",
+      "sensitive": true
+    }
+  ]
+}

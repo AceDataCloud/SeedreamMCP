@@ -1,0 +1,2 @@
+description = "Inspect the Seedream service reference"
+prompt = "Call only seedream_list_models and summarize its reference data. Do not start a search or media generation."

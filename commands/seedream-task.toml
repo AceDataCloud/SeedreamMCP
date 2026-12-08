@@ -1,0 +1,2 @@
+description = "Retrieve an existing Seedream task"
+prompt = "Treat {{args}} as the original case-sensitive task ID. Call only seedream_get_task with the task_id field. If no ID was supplied, ask for it. Report the actual status and any terminal result URLs. Do not submit a generation."
