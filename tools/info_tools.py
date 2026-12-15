@@ -8,6 +8,7 @@ from core.server import mcp
 @mcp.tool(
     title="List Seedream models",
     annotations=ToolAnnotations(
+        title="List Seedream models",
         readOnlyHint=True,
         destructiveHint=False,
         idempotentHint=True,
@@ -102,6 +103,7 @@ See the live pricing page for current Credits: https://platform.acedata.cloud/se
 @mcp.tool(
     title="List Seedream image sizes",
     annotations=ToolAnnotations(
+        title="List Seedream image sizes",
         readOnlyHint=True,
         destructiveHint=False,
         idempotentHint=True,

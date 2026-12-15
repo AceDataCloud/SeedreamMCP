@@ -14,6 +14,7 @@ from core.utils import format_task_result
 @mcp.tool(
     title="Get Seedream task result",
     annotations=ToolAnnotations(
+        title="Get Seedream task result",
         readOnlyHint=True,
         destructiveHint=False,
         idempotentHint=True,
@@ -65,6 +66,7 @@ async def seedream_get_task(
 @mcp.tool(
     title="Get Seedream task results in batch",
     annotations=ToolAnnotations(
+        title="Get Seedream task results in batch",
         readOnlyHint=True,
         destructiveHint=False,
         idempotentHint=True,

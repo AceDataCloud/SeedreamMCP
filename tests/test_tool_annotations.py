@@ -18,6 +18,7 @@ async def test_catalog_marks_credit_consuming_image_operations_as_writes():
         public = tool.model_dump(by_alias=True, exclude_none=True)
         assert public["title"]
         hints = public["annotations"]
+        assert hints["title"] == public["title"]
         is_write = tool.name in writes
         assert hints["readOnlyHint"] is (not is_write)
         # Writes create paid tasks; conservative consent protects account Credits.

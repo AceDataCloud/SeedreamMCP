@@ -23,6 +23,7 @@ from core.utils import format_image_result
 @mcp.tool(
     title="Generate a Seedream image",
     annotations=ToolAnnotations(
+        title="Generate a Seedream image",
         readOnlyHint=False,
         destructiveHint=True,
         idempotentHint=False,
@@ -176,6 +177,7 @@ async def seedream_generate_image(
 @mcp.tool(
     title="Edit an image with Seedream",
     annotations=ToolAnnotations(
+        title="Edit an image with Seedream",
         readOnlyHint=False,
         destructiveHint=True,
         idempotentHint=False,
@@ -319,6 +321,7 @@ async def seedream_edit_image(
 @mcp.tool(
     title="Decompose an image with Seedream",
     annotations=ToolAnnotations(
+        title="Decompose an image with Seedream",
         readOnlyHint=False,
         destructiveHint=True,
         idempotentHint=False,
